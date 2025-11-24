@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Browse Agents | AgenticMart</title>
+    <meta name="description" content="Browse and purchase AI agents from top creators">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#0f0f0f',
+                        neon: '#ff3400',
+                        neonHover: '#cc2a00',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .agent-card {
+            transition: all 0.3s ease;
+        }
+
+        .agent-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(255, 52, 0, 0.4);
+            box-shadow: 0 10px 30px rgba(255, 52, 0, 0.2);
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Navigation -->
+    <nav class="border-b border-white/10 bg-black/50 backdrop-blur-lg sticky top-0 z-50">
+        <div class="px-6 lg:px-10 py-4 flex justify-between items-center">
+            <a href="/" class="font-display font-bold text-2xl tracking-tighter">
+                Agentic<span class="text-neon">Mart</span>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/marketplace.html" class="text-white font-semibold">Browse</a>
+                <a href="/upload.html" class="text-gray-400 hover:text-white transition-colors">Upload Agent</a>
+                <div id="auth-btn"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-16 px-6 lg:px-10 text-center border-b border-white/10">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="font-display text-5xl md:text-6xl font-bold mb-4">
+                Browse <span class="text-neon">AI Agents</span>
+            </h1>
+            <p class="text-xl text-gray-400">
+                Discover autonomous agents built by top creators. Buy once, use forever.
+            </p>
+        </div>
+    </section>
+
+    <!-- Filters & Search -->
+    <section class="py-8 px-6 lg:px-10 border-b border-white/10 bg-white/2">
+        <div class="flex flex-col md:flex-row gap-4 items-center justify-between">
+            <div class="w-full md:w-96">
+                <input type="text" id="search-input" placeholder="Search agents..."
+                    class="w-full bg-[#0a0a0a] border border-white/10 rounded-lg px-4 py-3 text-white focus:border-neon focus:outline-none transition-colors">
+            </div>
+
+            <div class="flex gap-2 overflow-x-auto">
+                <button
+                    class="category-filter active px-4 py-2 rounded-lg border border-white/20 bg-neon text-white font-semibold whitespace-nowrap"
+                    data-category="">All</button>
+                <button
+                    class="category-filter px-4 py-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 whitespace-nowrap"
+                    data-category="Trading">Trading</button>
+                <button
+                    class="category-filter px-4 py-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 whitespace-nowrap"
+                    data-category="Memes & Virality">Memes</button>
+                <button
+                    class="category-filter px-4 py-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 whitespace-nowrap"
+                    data-category="Deep Research">Research</button>
+                <button
+                    class="category-filter px-4 py-2 rounded-lg border border-white/20 bg-white/5 hover:bg-white/10 whitespace-nowrap"
+                    data-category="Web Automation">Automation</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Agents Grid -->
+    <section class="py-12 px-6 lg:px-10">
+        <div id="agents-grid"
+            class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 2xl:grid-cols-5 gap-6">
+            <div class="col-span-full text-center py-20">
+                <i class="fa-solid fa-spinner fa-spin text-4xl text-neon"></i>
+                <p class="mt-4 text-gray-400">Loading agents...</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="border-t border-white/10 py-12 bg-black text-center mt-20">
+        <div class="px-6">
+            <h4 class="font-display font-bold text-xl tracking-tighter">
+                Agentic<span class="text-neon">Mart</span>
+            </h4>
+            <p class="text-sm text-gray-500 mt-2">The marketplace for AI agents that actually ships.</p>
+        </div>
+    </footer>
+
+    <script src="/auth.js"></script>
+    <script>
+        let allAgents = [];
+        let currentCategory = '';
+        let currentSearch = '';
+
+        async function loadAgents() {
+            try {
+                const params = new URLSearchParams();
+                if (currentCategory) params.append('category', currentCategory);
+                if (currentSearch) params.append('search', currentSearch);
+
+                const response = await fetch(`${API_URL}/agents?${params}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    allAgents = data.agents;
+                    renderAgents(allAgents);
+                }
+            } catch (error) {
+                console.error('Error loading agents:', error);
+                document.getElementById('agents-grid').innerHTML = `
+                    <div class="col-span-full text-center py-20">
+                        <i class="fa-solid fa-exclamation-triangle text-4xl text-red-500"></i>
+                        <p class="mt-4 text-gray-400">Failed to load agents. Make sure the backend is running.</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderAgents(agents) {
+            const grid = document.getElementById('agents-grid');
+
+            if (agents.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-20">
+                        <i class="fa-solid fa-search text-4xl text-gray-600"></i>
+                        <p class="mt-4 text-gray-400">No agents found</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = agents.map(agent => `
+                <a href="/agent.html?slug=${agent.slug}" class="glass-card agent-card p-6 rounded-2xl block group">
+                    <div class="flex justify-between items-start mb-4">
+                        <span class="px-3 py-1 bg-neon/20 text-neon text-xs font-bold rounded-full">
+                            ${agent.category || 'Uncategorized'}
+                        </span>
+                        <div class="flex items-center gap-1 text-yellow-400">
+                            <i class="fa-solid fa-star text-sm"></i>
+                            <span class="text-sm font-semibold">${agent.avg_rating.toFixed(1)}</span>
+                            <span class="text-xs text-gray-500">(${agent.review_count})</span>
+                        </div>
+                    </div>
+
+                    <h3 class="text-xl font-bold font-display mb-2 group-hover:text-neon transition-colors">
+                        ${agent.name}
+                    </h3>
+
+                    <p class="text-gray-400 text-sm mb-4 line-clamp-2">
+                        ${agent.description || 'No description available'}
+                    </p>
+
+                    <div class="flex items-center gap-2 mb-4 text-sm text-gray-500">
+                        <i class="fa-solid fa-user-circle"></i>
+                        <span>by @${agent.creator_twitter || agent.creator_username}</span>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                        <div class="flex items-center gap-4 text-sm text-gray-400">
+                            <span><i class="fa-solid fa-download mr-1"></i>${agent.downloads}</span>
+                        </div>
+                        <div class="text-right">
+                            <div class="text-2xl font-bold text-neon">$${agent.price}</div>
+                            <div class="text-xs text-gray-500">${agent.pricing_model === 'subscription' ? '/month' : 'one-time'}</div>
+                        </div>
+                    </div>
+                </a>
+            `).join('');
+        }
+
+        document.querySelectorAll('.category-filter').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.category-filter').forEach(b => {
+                    b.classList.remove('active', 'bg-neon', 'text-white');
+                    b.classList.add('bg-white/5');
+                });
+                btn.classList.add('active', 'bg-neon', 'text-white');
+                btn.classList.remove('bg-white/5');
+
+                currentCategory = btn.dataset.category;
+                loadAgents();
+            });
+        });
+
+        document.getElementById('search-input').addEventListener('input', (e) => {
+            currentSearch = e.target.value;
+            setTimeout(() => {
+                if (currentSearch === e.target.value) {
+                    loadAgents();
+                }
+            }, 300);
+        });
+
+        loadAgents();
+    </script>
+</body>
+
+</html>

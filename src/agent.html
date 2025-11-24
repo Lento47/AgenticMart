@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Agent Details | AgenticMart</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#0f0f0f',
+                        neon: '#ff3400',
+                        neonHover: '#cc2a00',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Navigation -->
+    <nav class="border-b border-white/10 bg-black/50 backdrop-blur-lg sticky top-0 z-50">
+        <div class="px-6 lg:px-10 py-4 flex justify-between items-center">
+            <a href="/" class="font-display font-bold text-2xl tracking-tighter">
+                Agentic<span class="text-neon">Mart</span>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/marketplace.html" class="text-gray-400 hover:text-white transition-colors">Browse</a>
+                <a href="/upload.html" class="text-gray-400 hover:text-white transition-colors">Upload Agent</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Agent Detail -->
+    <section class="py-12 px-6 lg:px-10">
+        <div class="max-w-7xl mx-auto">
+            <div id="agent-content">
+                <!-- Loading -->
+                <div class="text-center py-20">
+                    <i class="fa-solid fa-spinner fa-spin text-4xl text-neon"></i>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script src="/auth.js"></script>
+    <script>
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const slug = urlParams.get('slug');
+
+        async function loadAgent() {
+            try {
+                const response = await fetch(`${API_URL}/agents/${slug}`);
+                const data = await response.json();
+
+                if (data.success) {
+                    renderAgent(data.agent, data.reviews);
+                } else {
+                    document.getElementById('agent-content').innerHTML = `
+                        <div class="text-center py-20">
+                            <p class="text-red-500">Agent not found</p>
+                        </div>
+                    `;
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function renderAgent(agent, reviews) {
+            document.title = `${agent.name} | AgenticMart`;
+
+            document.getElementById('agent-content').innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                    <!-- Main Content -->
+                    <div class="lg:col-span-2">
+                        <!-- Header -->
+                        <div class="mb-6">
+                            <span class="px-3 py-1 bg-neon/20 text-neon text-sm font-bold rounded-full">
+                                ${agent.category}
+                            </span>
+                            <h1 class="text-4xl md:text-5xl font-display font-bold mt-4 mb-2">
+                                ${agent.name}
+                            </h1>
+                            <div class="flex items-center gap-4 text-gray-400">
+                                <span>by @${agent.creator_twitter || agent.creator_username}</span>
+                                <span>•</span>
+                                <div class="flex items-center gap-1 text-yellow-400">
+                                    <i class="fa-solid fa-star"></i>
+                                    <span>${agent.avg_rating.toFixed(1)}</span>
+                                    <span class="text-gray-500">(${agent.review_count} reviews)</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Video -->
+                        ${agent.demo_video_url ? `
+                            <div class="glass-card p-4 rounded-2xl mb-6">
+                                <div class="aspect-video bg-black/50 rounded-lg flex items-center justify-center">
+                                    <a href="${agent.demo_video_url}" target="_blank" class="text-neon hover:text-neonHover">
+                                        <i class="fa-solid fa-play-circle text-6xl"></i>
+                                        <p class="mt-2">Watch Demo</p>
+                                    </a>
+                                </div>
+                            </div>
+                        ` : ''}
+
+                        <!-- Description -->
+                        <div class="glass-card p-6 rounded-2xl mb-6">
+                            <h2 class="text-2xl font-bold mb-4">About This Agent</h2>
+                            <p class="text-gray-300 leading-relaxed">
+                                ${agent.description || 'No description available'}
+                            </p>
+                        </div>
+
+                        <!-- Reviews -->
+                        <div class="glass-card p-6 rounded-2xl">
+                            <h2 class="text-2xl font-bold mb-4">Reviews</h2>
+                            ${reviews.length > 0 ? reviews.map(review => `
+                                <div class="border-b border-white/10 pb-4 mb-4 last:border-0">
+                                    <div class="flex items-center gap-2 mb-2">
+                                        <span class="font-semibold">${review.username}</span>
+                                        <div class="flex text-yellow-400">
+                                            ${'★'.repeat(review.rating)}${'☆'.repeat(5 - review.rating)}
+                                        </div>
+                                    </div>
+                                    <p class="text-gray-400 text-sm">${review.comment || 'No comment'}</p>
+                                </div>
+                            `).join('') : '<p class="text-gray-500">No reviews yet</p>'}
+                        </div>
+                    </div>
+
+                    <!-- Sidebar -->
+                    <div class="lg:col-span-1">
+                        <div class="glass-card p-6 rounded-2xl sticky top-24">
+                            <div class="text-center mb-6">
+                                <div class="text-5xl font-bold text-neon mb-2">$${agent.price}</div>
+                                <div class="text-gray-400">${agent.pricing_model === 'subscription' ? 'per month' : 'one-time purchase'}</div>
+                            </div>
+
+                            <button onclick="purchaseAgent(${agent.id})" class="w-full bg-neon hover:bg-neonHover text-white font-bold py-4 rounded-lg mb-4 transition-all transform hover:-translate-y-1">
+                                <i class="fa-solid fa-shopping-cart mr-2"></i>
+                                Purchase Now
+                            </button>
+
+                            <div class="space-y-3 text-sm">
+                                <div class="flex items-center gap-2 text-gray-400">
+                                    <i class="fa-solid fa-download w-5"></i>
+                                    <span>${agent.downloads} downloads</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-400">
+                                    <i class="fa-solid fa-shield-alt w-5"></i>
+                                    <span>Secure sandbox testing</span>
+                                </div>
+                                <div class="flex items-center gap-2 text-gray-400">
+                                    <i class="fa-solid fa-sync w-5"></i>
+                                    <span>Lifetime updates</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function purchaseAgent(agentId) {
+            alert('Purchase flow coming soon! This will integrate with Stripe/crypto payments.');
+        }
+
+        loadAgent();
+    </script>
+</body>
+
+</html>

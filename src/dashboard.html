@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard | AgenticMart</title>
+    <meta name="description" content="Manage your agents and purchases">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#0f0f0f',
+                        neon: '#ff3400',
+                        neonHover: '#cc2a00',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card {
+            transition: all 0.3s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-3px);
+            border-color: rgba(255, 52, 0, 0.3);
+            box-shadow: 0 10px 20px rgba(255, 52, 0, 0.1);
+        }
+
+        .sidebar-link {
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: #ff3400;
+        }
+
+        .sidebar-link.active {
+            background: rgba(255, 52, 0, 0.1);
+            border-left-color: #ff3400;
+            color: #ff3400;
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Top Navigation -->
+    <nav class="border-b border-white/10 bg-black/50 backdrop-blur-lg sticky top-0 z-50">
+        <div class="px-6 py-4 flex justify-between items-center">
+            <a href="/" class="font-display font-bold text-2xl tracking-tighter">
+                Agentic<span class="text-neon">Mart</span>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/marketplace.html" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-store mr-2"></i>Browse
+                </a>
+                <a href="/upload.html" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-upload mr-2"></i>Upload
+                </a>
+                <div id="auth-btn"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar -->
+        <aside class="w-64 border-r border-white/10 bg-black/30 p-6 hidden lg:block">
+            <div class="mb-8">
+                <div class="flex items-center gap-3 mb-2">
+                    <div
+                        class="w-12 h-12 rounded-full bg-gradient-to-br from-neon to-orange-600 flex items-center justify-center text-white font-bold text-xl">
+                        <span id="user-initial">U</span>
+                    </div>
+                    <div>
+                        <div class="font-bold" id="sidebar-username">User</div>
+                        <div class="text-xs text-gray-500">Creator</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="space-y-2">
+                <a href="#" onclick="switchTab('creator'); return false;"
+                    class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent"
+                    id="sidebar-creator">
+                    <i class="fa-solid fa-rocket w-5"></i>
+                    <span>Creator Dashboard</span>
+                </a>
+                <a href="#" onclick="switchTab('buyer'); return false;"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent"
+                    id="sidebar-buyer">
+                    <i class="fa-solid fa-shopping-bag w-5"></i>
+                    <span>My Purchases</span>
+                </a>
+                <a href="#" onclick="switchTab('analytics'); return false;"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent"
+                    id="sidebar-analytics">
+                    <i class="fa-solid fa-chart-bar w-5"></i>
+                    <span>Analytics</span>
+                </a>
+                <a href="/upload.html"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent">
+                    <i class="fa-solid fa-plus w-5"></i>
+                    <span>Upload Agent</span>
+                </a>
+                <a href="/settings.html"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent">
+                    <i class="fa-solid fa-cog w-5"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+
+            <div class="mt-8 pt-8 border-t border-white/10">
+                <a href="/marketplace.html"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent">
+                    <i class="fa-solid fa-store w-5"></i>
+                    <span>Marketplace</span>
+                </a>
+                <button onclick="logout()"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent w-full text-left text-red-400">
+                    <i class="fa-solid fa-sign-out-alt w-5"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 lg:p-10">
+
+            <!-- Welcome Header -->
+            <div class="mb-10">
+                <h1 class="font-display text-5xl font-bold mb-2">
+                    <span class="text-neon" id="user-name">User</span>'s Dashboard
+                </h1>
+                <p class="text-gray-400 text-lg">Track your performance and manage your agents</p>
+            </div>
+
+            <!-- Creator Dashboard -->
+            <div id="creator-dashboard">
+
+                <!-- Stats Grid - Full Width -->
+                <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6 mb-10">
+                    <div class="glass-card stat-card p-8 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400">Total Revenue</span>
+                            <div class="w-12 h-12 rounded-xl bg-green-500/10 flex items-center justify-center">
+                                <i class="fa-solid fa-dollar-sign text-green-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-bold text-green-400 mb-1" id="total-revenue">$0</div>
+                        <p class="text-sm text-gray-500">All time earnings (90-95% yours)</p>
+                    </div>
+
+                    <div class="glass-card stat-card p-8 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400">Total Sales</span>
+                            <div class="w-12 h-12 rounded-xl bg-neon/10 flex items-center justify-center">
+                                <i class="fa-solid fa-chart-line text-neon text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-bold mb-1" id="total-sales">0</div>
+                        <p class="text-sm text-gray-500">Across all agents</p>
+                    </div>
+
+                    <div class="glass-card stat-card p-8 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400">Active Agents</span>
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                                <i class="fa-solid fa-robot text-blue-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-bold mb-1" id="active-agents">0</div>
+                        <p class="text-sm text-gray-500">Published & approved</p>
+                    </div>
+
+                    <div class="glass-card stat-card p-8 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400">Avg. Rating</span>
+                            <div class="w-12 h-12 rounded-xl bg-yellow-500/10 flex items-center justify-center">
+                                <i class="fa-solid fa-star text-yellow-400 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-bold text-yellow-400 mb-1" id="avg-rating">0.0</div>
+                        <p class="text-sm text-gray-500">From all reviews</p>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="glass-card p-8 rounded-2xl mb-10">
+                    <h2 class="text-2xl font-bold mb-6">Quick Actions</h2>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="/upload.html"
+                            class="px-8 py-4 bg-neon hover:bg-neonHover rounded-xl font-bold transition-all transform hover:-translate-y-1 shadow-lg">
+                            <i class="fa-solid fa-plus mr-2"></i>Upload New Agent
+                        </a>
+                        <button onclick="refreshStats()"
+                            class="px-8 py-4 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all transform hover:-translate-y-1">
+                            <i class="fa-solid fa-sync mr-2"></i>Refresh Stats
+                        </button>
+                        <button
+                            class="px-8 py-4 bg-white/5 hover:bg-white/10 rounded-xl font-bold transition-all transform hover:-translate-y-1">
+                            <i class="fa-solid fa-download mr-2"></i>Export Data
+                        </button>
+                    </div>
+                </div>
+
+                <!-- My Agents - Full Width Table -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex justify-between items-center mb-8">
+                        <h2 class="text-3xl font-bold">My Agents</h2>
+                        <div class="flex gap-3">
+                            <select class="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm">
+                                <option>All Status</option>
+                                <option>Approved</option>
+                                <option>Pending</option>
+                                <option>Rejected</option>
+                            </select>
+                            <input type="text" placeholder="Search agents..."
+                                class="bg-white/5 border border-white/10 rounded-lg px-4 py-2 text-sm w-64">
+                        </div>
+                    </div>
+                    <div id="my-agents-list">
+                        <div class="text-center py-16">
+                            <i class="fa-solid fa-spinner fa-spin text-4xl text-neon"></i>
+                            <p class="mt-4 text-gray-400">Loading your agents...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Buyer Dashboard -->
+            <div id="buyer-dashboard" class="hidden">
+
+                <!-- Purchase Stats -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-10">
+                    <div class="glass-card stat-card p-8 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400">Total Spent</span>
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 flex items-center justify-center">
+                                <i class="fa-solid fa-wallet text-purple-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-bold text-purple-400 mb-1" id="total-spent">$0</div>
+                        <p class="text-sm text-gray-500">On all purchases</p>
+                    </div>
+
+                    <div class="glass-card stat-card p-8 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400">Agents Owned</span>
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                                <i class="fa-solid fa-box text-blue-500 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-4xl font-bold mb-1" id="agents-owned">0</div>
+                        <p class="text-sm text-gray-500">Ready to use</p>
+                    </div>
+
+                    <div class="glass-card stat-card p-8 rounded-2xl">
+                        <div class="flex items-center justify-between mb-4">
+                            <span class="text-gray-400">Latest Purchase</span>
+                            <div class="w-12 h-12 rounded-xl bg-gray-500/10 flex items-center justify-center">
+                                <i class="fa-solid fa-clock text-gray-400 text-xl"></i>
+                            </div>
+                        </div>
+                        <div class="text-2xl font-bold mb-1" id="latest-purchase">Never</div>
+                        <p class="text-sm text-gray-500">Most recent</p>
+                    </div>
+                </div>
+
+                <!-- Purchased Agents -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <h2 class="text-3xl font-bold mb-8">My Purchased Agents</h2>
+                    <div id="purchased-agents-list">
+                        <div class="text-center py-16">
+                            <i class="fa-solid fa-spinner fa-spin text-4xl text-neon"></i>
+                            <p class="mt-4 text-gray-400">Loading your purchases...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Analytics Dashboard -->
+            <div id="analytics-dashboard" class="hidden">
+                <div class="glass-card p-8 rounded-2xl text-center py-20">
+                    <i class="fa-solid fa-chart-line text-6xl text-gray-600 mb-4"></i>
+                    <h2 class="text-2xl font-bold mb-2">Analytics Coming Soon</h2>
+                    <p class="text-gray-400">Detailed charts and insights will be available here</p>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script src="/auth.js"></script>
+    <script>
+        // Require authentication
+        if (!requireAuth()) {
+            // Will redirect to login
+        }
+
+        const user = getUser();
+        const username = user?.username || 'User';
+        document.getElementById('user-name').textContent = username;
+        document.getElementById('sidebar-username').textContent = username;
+        document.getElementById('user-initial').textContent = username.charAt(0).toUpperCase();
+
+        // Tab switching
+        function switchTab(tab) {
+            // Update sidebar
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.getElementById(`sidebar-${tab}`)?.classList.add('active');
+
+            // Update content
+            document.getElementById('creator-dashboard').classList.add('hidden');
+            document.getElementById('buyer-dashboard').classList.add('hidden');
+            document.getElementById('analytics-dashboard').classList.add('hidden');
+            document.getElementById(`${tab}-dashboard`).classList.remove('hidden');
+        }
+
+        // Load creator stats and agents
+        async function loadCreatorDashboard() {
+            try {
+                const response = await authFetch(`${API_URL}/agents/me/all`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const agents = data.agents;
+
+                    const totalRevenue = agents.reduce((sum, a) => sum + (a.revenue || 0), 0);
+                    const totalSales = agents.reduce((sum, a) => sum + (a.downloads || 0), 0);
+                    const activeAgents = agents.filter(a => a.status === 'approved').length;
+
+                    document.getElementById('total-revenue').textContent = `$${totalRevenue.toFixed(2)}`;
+                    document.getElementById('total-sales').textContent = totalSales;
+                    document.getElementById('active-agents').textContent = activeAgents;
+                    document.getElementById('avg-rating').textContent = '4.5';
+
+                    renderMyAgents(agents);
+                }
+            } catch (error) {
+                console.error('Error loading creator dashboard:', error);
+                document.getElementById('my-agents-list').innerHTML = `
+                    <div class="text-center py-16">
+                        <i class="fa-solid fa-exclamation-triangle text-red-500 text-4xl"></i>
+                        <p class="mt-4 text-gray-400">Failed to load agents</p>
+                    </div>
+                `;
+            }
+        }
+
+        function renderMyAgents(agents) {
+            const container = document.getElementById('my-agents-list');
+
+            if (agents.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <i class="fa-solid fa-robot text-gray-600 text-6xl mb-6"></i>
+                        <p class="text-xl text-gray-400 mb-6">You haven't uploaded any agents yet</p>
+                        <a href="/upload.html" class="inline-block px-8 py-4 bg-neon hover:bg-neonHover rounded-xl font-bold transition-all transform hover:-translate-y-1">
+                            Upload Your First Agent
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="overflow-x-auto">
+                    <table class="w-full">
+                        <thead class="border-b border-white/10">
+                            <tr class="text-left text-sm text-gray-400">
+                                <th class="pb-4 font-semibold">Agent Name</th>
+                                <th class="pb-4 font-semibold">Category</th>
+                                <th class="pb-4 font-semibold">Status</th>
+                                <th class="pb-4 font-semibold">Price</th>
+                                <th class="pb-4 font-semibold">Sales</th>
+                                <th class="pb-4 font-semibold">Revenue</th>
+                                <th class="pb-4 font-semibold">Created</th>
+                                <th class="pb-4 font-semibold">Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${agents.map(agent => `
+                                <tr class="border-b border-white/5 hover:bg-white/5 transition-colors">
+                                    <td class="py-5">
+                                        <div class="font-bold text-lg">${agent.name}</div>
+                                    </td>
+                                    <td class="py-5">
+                                        <span class="px-3 py-1 bg-white/5 rounded-lg text-sm">${agent.category || 'Uncategorized'}</span>
+                                    </td>
+                                    <td class="py-5">
+                                        <span class="px-3 py-1 rounded-lg text-sm font-semibold ${agent.status === 'approved' ? 'bg-green-900/30 text-green-400' :
+                    agent.status === 'pending' ? 'bg-yellow-900/30 text-yellow-400' :
+                        'bg-red-900/30 text-red-400'
+                }">
+                                            ${agent.status}
+                                        </span>
+                                    </td>
+                                    <td class="py-5 font-bold text-lg">$${agent.price}</td>
+                                    <td class="py-5 text-lg">${agent.downloads || 0}</td>
+                                    <td class="py-5 text-green-400 font-bold text-lg">$${(agent.revenue || 0).toFixed(2)}</td>
+                                    <td class="py-5 text-sm text-gray-500">${new Date(agent.created_at).toLocaleDateString()}</td>
+                                    <td class="py-5">
+                                        <div class="flex gap-2">
+                                            <a href="/agent.html?slug=${agent.slug}" class="px-4 py-2 bg-neon/20 text-neon hover:bg-neon/30 rounded-lg text-sm font-semibold transition-colors">
+                                                <i class="fa-solid fa-eye mr-1"></i>View
+                                            </a>
+                                        </div>
+                                    </td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                </div>
+            `;
+        }
+
+        async function loadBuyerDashboard() {
+            try {
+                const response = await authFetch(`${API_URL}/purchase/my`);
+                const data = await response.json();
+
+                if (data.success) {
+                    const purchases = data.purchases;
+
+                    const totalSpent = purchases.reduce((sum, p) => sum + p.amount, 0);
+                    const agentsOwned = purchases.length;
+                    const latestPurchase = purchases.length > 0 ?
+                        new Date(purchases[0].created_at).toLocaleDateString() : 'Never';
+
+                    document.getElementById('total-spent').textContent = `$${totalSpent.toFixed(2)}`;
+                    document.getElementById('agents-owned').textContent = agentsOwned;
+                    document.getElementById('latest-purchase').textContent = latestPurchase;
+
+                    renderPurchases(purchases);
+                }
+            } catch (error) {
+                console.error('Error loading buyer dashboard:', error);
+            }
+        }
+
+        function renderPurchases(purchases) {
+            const container = document.getElementById('purchased-agents-list');
+
+            if (purchases.length === 0) {
+                container.innerHTML = `
+                    <div class="text-center py-16">
+                        <i class="fa-solid fa-shopping-cart text-gray-600 text-6xl mb-6"></i>
+                        <p class="text-xl text-gray-400 mb-6">You haven't purchased any agents yet</p>
+                        <a href="/marketplace.html" class="inline-block px-8 py-4 bg-neon hover:bg-neonHover rounded-xl font-bold transition-all transform hover:-translate-y-1">
+                            Browse Marketplace
+                        </a>
+                    </div>
+                `;
+                return;
+            }
+
+            container.innerHTML = `
+                <div class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+                    ${purchases.map(purchase => `
+                        <div class="glass-card p-6 rounded-xl hover:border-neon/30 transition-all transform hover:-translate-y-1">
+                            <div class="flex justify-between items-start mb-4">
+                                <div class="flex-1">
+                                    <h3 class="text-xl font-bold mb-2">${purchase.name}</h3>
+                                    <p class="text-sm text-gray-400 line-clamp-2">${purchase.description?.substring(0, 100)}...</p>
+                                </div>
+                                <span class="text-2xl font-bold text-neon ml-4">$${purchase.amount}</span>
+                            </div>
+                            
+                            <div class="flex items-center justify-between pt-4 mt-4 border-t border-white/10">
+                                <span class="text-xs text-gray-500">
+                                    ${new Date(purchase.created_at).toLocaleDateString()}
+                                </span>
+                                <div class="flex gap-2">
+                                    ${purchase.file_path ? `
+                                        <a href="${purchase.file_path}" download class="px-4 py-2 bg-green-900/30 text-green-400 rounded-lg text-sm font-bold hover:bg-green-900/50 transition-colors">
+                                            <i class="fa-solid fa-download"></i>
+                                        </a>
+                                    ` : ''}
+                                    <a href="/agent.html?slug=${purchase.name.toLowerCase().replace(/\s+/g, '-')}" class="px-4 py-2 bg-white/5 hover:bg-white/10 rounded-lg text-sm font-bold transition-colors">
+                                        <i class="fa-solid fa-eye"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        function refreshStats() {
+            loadCreatorDashboard();
+            loadBuyerDashboard();
+        }
+
+        loadCreatorDashboard();
+        loadBuyerDashboard();
+    </script>
+</body>
+
+</html>

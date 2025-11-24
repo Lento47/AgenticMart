@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Settings | AgenticMart</title>
+    <meta name="description" content="Manage your account settings">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#0f0f0f',
+                        neon: '#ff3400',
+                        neonHover: '#cc2a00',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-field {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #ff3400;
+            box-shadow: 0 0 0 3px rgba(255, 52, 0, 0.1);
+            outline: none;
+        }
+
+        .sidebar-link {
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-link:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-left-color: #ff3400;
+        }
+
+        .sidebar-link.active {
+            background: rgba(255, 52, 0, 0.1);
+            border-left-color: #ff3400;
+            color: #ff3400;
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans">
+
+    <!-- Top Navigation -->
+    <nav class="border-b border-white/10 bg-black/50 backdrop-blur-lg sticky top-0 z-50">
+        <div class="px-6 py-4 flex justify-between items-center">
+            <a href="/" class="font-display font-bold text-2xl tracking-tighter">
+                Agentic<span class="text-neon">Mart</span>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/marketplace.html" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-store mr-2"></i>Browse
+                </a>
+                <a href="/upload.html" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-upload mr-2"></i>Upload
+                </a>
+                <div id="auth-btn"></div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="flex min-h-screen">
+
+        <!-- Sidebar -->
+        <aside class="w-64 border-r border-white/10 bg-black/30 p-6 hidden lg:block">
+            <div class="mb-8">
+                <div class="flex items-center gap-3 mb-2">
+                    <div
+                        class="w-12 h-12 rounded-full bg-gradient-to-br from-neon to-orange-600 flex items-center justify-center text-white font-bold text-xl">
+                        <span id="user-initial">U</span>
+                    </div>
+                    <div>
+                        <div class="font-bold" id="sidebar-username">User</div>
+                        <div class="text-xs text-gray-500">Creator</div>
+                    </div>
+                </div>
+            </div>
+
+            <nav class="space-y-2">
+                <a href="/dashboard.html"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent">
+                    <i class="fa-solid fa-rocket w-5"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="/settings.html"
+                    class="sidebar-link active flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent">
+                    <i class="fa-solid fa-cog w-5"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="/upload.html"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent">
+                    <i class="fa-solid fa-plus w-5"></i>
+                    <span>Upload Agent</span>
+                </a>
+            </nav>
+
+            <div class="mt-8 pt-8 border-t border-white/10">
+                <a href="/marketplace.html"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent">
+                    <i class="fa-solid fa-store w-5"></i>
+                    <span>Marketplace</span>
+                </a>
+                <button onclick="logout()"
+                    class="sidebar-link flex items-center gap-3 px-4 py-3 rounded-lg border-l-4 border-transparent w-full text-left text-red-400">
+                    <i class="fa-solid fa-sign-out-alt w-5"></i>
+                    <span>Logout</span>
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="flex-1 p-6 lg:p-10">
+            <div class="max-w-4xl mx-auto">
+                <!-- Header -->
+                <div class="mb-10">
+                    <h1 class="font-display text-5xl font-bold mb-2">
+                        Account <span class="text-neon">Settings</span>
+                    </h1>
+                    <p class="text-gray-400 text-lg">Manage your account preferences and security</p>
+                </div>
+
+                <!-- Success/Error Messages -->
+                <div id="success-message"
+                    class="hidden mb-6 p-4 bg-green-900/50 text-green-300 rounded-lg border border-green-700/50">
+                    <p id="success-text"></p>
+                </div>
+                <div id="error-message" class="hidden mb-6 p-4 bg-red-900/50 text-red-300 rounded-lg border border-red-700/50">
+                    <p id="error-text"></p>
+                </div>
+
+                <!-- Change Username Section -->
+                <div class="glass-card p-8 rounded-2xl mb-6">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-neon/10 flex items-center justify-center">
+                            <i class="fa-solid fa-user text-neon text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold">Change Username</h2>
+                            <p class="text-gray-400 text-sm">Update your display name</p>
+                        </div>
+                    </div>
+
+                    <form id="username-form" class="space-y-5">
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-gray-300">
+                                Current Username
+                            </label>
+                            <input type="text" id="current-username" readonly
+                                class="input-field w-full px-4 py-3 rounded-lg text-white bg-white/5 cursor-not-allowed">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-gray-300">
+                                <i class="fa-solid fa-user mr-2 text-neon"></i>New Username
+                            </label>
+                            <input type="text" id="new-username" required placeholder="Enter new username"
+                                pattern="[a-zA-Z0-9_\-]+" minlength="3"
+                                class="input-field w-full px-4 py-3 rounded-lg text-white">
+                            <p class="text-xs text-gray-500 mt-2">3-30 characters, letters, numbers, underscores, and hyphens only</p>
+                        </div>
+
+                        <button type="submit"
+                            class="w-full bg-neon hover:bg-neonHover text-white font-bold py-4 rounded-lg transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                            <i class="fa-solid fa-save mr-2"></i>
+                            Update Username
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Change Password Section -->
+                <div class="glass-card p-8 rounded-2xl">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-12 h-12 rounded-xl bg-blue-500/10 flex items-center justify-center">
+                            <i class="fa-solid fa-lock text-blue-500 text-xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-2xl font-bold" id="password-title">Change Password</h2>
+                            <p class="text-gray-400 text-sm" id="password-description">Update your account password</p>
+                        </div>
+                    </div>
+
+                    <div id="google-only-notice" class="hidden mb-6 p-4 bg-blue-900/30 border border-blue-700/50 rounded-lg">
+                        <div class="flex items-start gap-3">
+                            <i class="fa-solid fa-info-circle text-blue-400 mt-1"></i>
+                            <div>
+                                <p class="text-blue-300 font-semibold mb-1">Google Account</p>
+                                <p class="text-blue-200 text-sm">You're currently signed in with Google. Set a password below to enable email/password login.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <form id="password-form" class="space-y-5">
+                        <div id="current-password-container">
+                            <label class="block text-sm font-semibold mb-2 text-gray-300">
+                                <i class="fa-solid fa-lock mr-2 text-neon"></i>Current Password
+                            </label>
+                            <input type="password" id="current-password" placeholder="Enter current password"
+                                class="input-field w-full px-4 py-3 rounded-lg text-white">
+                            <p class="text-xs text-gray-500 mt-2" id="current-password-help">Required if you already have a password</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-gray-300">
+                                <i class="fa-solid fa-key mr-2 text-neon"></i><span id="new-password-label">New Password</span>
+                            </label>
+                            <input type="password" id="new-password" required placeholder="Enter new password" minlength="6"
+                                class="input-field w-full px-4 py-3 rounded-lg text-white">
+                            <p class="text-xs text-gray-500 mt-2">Minimum 6 characters</p>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-semibold mb-2 text-gray-300">
+                                <i class="fa-solid fa-check mr-2 text-neon"></i>Confirm Password
+                            </label>
+                            <input type="password" id="confirm-password" required placeholder="Confirm password" minlength="6"
+                                class="input-field w-full px-4 py-3 rounded-lg text-white">
+                        </div>
+
+                        <button type="submit" id="password-submit-btn"
+                            class="w-full bg-neon hover:bg-neonHover text-white font-bold py-4 rounded-lg transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                            <i class="fa-solid fa-save mr-2"></i>
+                            <span id="password-submit-text">Update Password</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="/auth.js"></script>
+    <script>
+        // API_URL is already defined in auth.js
+
+        // Require authentication
+        if (!requireAuth()) {
+            // Will redirect to login
+        }
+
+        let user = getUser();
+        let userHasPassword = true;
+        let isGoogleOnly = false;
+
+        // Load user info to check if they have a password
+        async function loadUserInfo() {
+            try {
+                const response = await authFetch(`${API_URL}/auth/me`);
+                const data = await response.json();
+                
+                if (data.success) {
+                    userHasPassword = data.user.hasPassword;
+                    isGoogleOnly = data.user.isGoogleOnly;
+                    
+                    // Update password form based on whether user has password
+                    if (isGoogleOnly) {
+                        document.getElementById('password-title').textContent = 'Set Password';
+                        document.getElementById('password-description').textContent = 'Enable email/password login for your account';
+                        document.getElementById('new-password-label').textContent = 'Password';
+                        document.getElementById('password-submit-text').textContent = 'Set Password';
+                        document.getElementById('google-only-notice').classList.remove('hidden');
+                        document.getElementById('current-password').removeAttribute('required');
+                        document.getElementById('current-password-container').classList.add('hidden');
+                        document.getElementById('current-password-help').textContent = 'Not required for Google accounts';
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading user info:', error);
+            }
+        }
+
+        // Function to update all username displays on the page
+        function updateAllUsernameDisplays(username) {
+            // Update sidebar
+            const sidebarUsername = document.getElementById('sidebar-username');
+            if (sidebarUsername) sidebarUsername.textContent = username;
+            
+            // Update user initial
+            const userInitial = document.getElementById('user-initial');
+            if (userInitial) userInitial.textContent = username.charAt(0).toUpperCase();
+            
+            // Update current username field
+            const currentUsername = document.getElementById('current-username');
+            if (currentUsername) currentUsername.value = username;
+            
+            // Update navigation bar
+            if (typeof updateNavAuth === 'function') {
+                updateNavAuth();
+            }
+            
+            // Also manually update auth-btn if it exists (fallback)
+            const authBtn = document.getElementById('auth-btn');
+            if (authBtn) {
+                const userSpan = authBtn.querySelector('span.font-semibold');
+                if (userSpan) {
+                    userSpan.textContent = username;
+                } else {
+                    // Force full update if structure changed
+                    updateNavAuth();
+                }
+            }
+        }
+
+        if (user) {
+            updateAllUsernameDisplays(user.username);
+        }
+
+        loadUserInfo();
+
+        // Attach form event listeners (script runs after DOM is loaded)
+        const usernameForm = document.getElementById('username-form');
+        if (usernameForm) {
+            usernameForm.addEventListener('submit', handleUsernameChange);
+        }
+        
+        const passwordForm = document.getElementById('password-form');
+        if (passwordForm) {
+            passwordForm.addEventListener('submit', handlePasswordChange);
+        }
+
+        // Hide messages
+        function hideMessages() {
+            document.getElementById('success-message').classList.add('hidden');
+            document.getElementById('error-message').classList.add('hidden');
+        }
+
+        // Show error
+        function showError(message) {
+            hideMessages();
+            document.getElementById('error-text').textContent = message;
+            document.getElementById('error-message').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Show success
+        function showSuccess(message) {
+            hideMessages();
+            document.getElementById('success-text').textContent = message;
+            document.getElementById('success-message').classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Handle username change
+        async function handleUsernameChange(event) {
+            event.preventDefault();
+            hideMessages();
+
+            const newUsername = document.getElementById('new-username').value.trim();
+
+            if (newUsername === user.username) {
+                showError('New username must be different from current username');
+                return;
+            }
+
+            try {
+                const response = await authFetch(`${API_URL}/auth/username`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ newUsername })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Update stored user info and token
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    
+                    // Update local user variable
+                    user = data.user;
+                    
+                    // Clear the new username field
+                    document.getElementById('new-username').value = '';
+                    
+                    // Update all username displays on the page
+                    updateAllUsernameDisplays(data.user.username);
+                    
+                    showSuccess('Username updated successfully! The new username is now active across all pages.');
+                } else {
+                    showError(data.error || 'Failed to update username');
+                }
+            } catch (error) {
+                console.error('Username update error:', error);
+                showError('Network error. Please try again.');
+            }
+        }
+
+        // Handle password change
+        async function handlePasswordChange(event) {
+            event.preventDefault();
+            hideMessages();
+
+            const currentPassword = document.getElementById('current-password').value;
+            const newPassword = document.getElementById('new-password').value;
+            const confirmPassword = document.getElementById('confirm-password').value;
+
+            if (newPassword !== confirmPassword) {
+                showError('Passwords do not match');
+                return;
+            }
+
+            if (newPassword.length < 6) {
+                showError('Password must be at least 6 characters long');
+                return;
+            }
+
+            // For users with password, require current password
+            if (userHasPassword && !currentPassword) {
+                showError('Current password is required');
+                return;
+            }
+
+            try {
+                const response = await authFetch(`${API_URL}/auth/password`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ 
+                        currentPassword: userHasPassword ? currentPassword : undefined, 
+                        newPassword 
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Clear password fields
+                    document.getElementById('current-password').value = '';
+                    document.getElementById('new-password').value = '';
+                    document.getElementById('confirm-password').value = '';
+                    
+                    // Update UI if password was set for first time
+                    if (isGoogleOnly) {
+                        userHasPassword = true;
+                        isGoogleOnly = false;
+                        document.getElementById('password-title').textContent = 'Change Password';
+                        document.getElementById('password-description').textContent = 'Update your account password';
+                        document.getElementById('new-password-label').textContent = 'New Password';
+                        document.getElementById('password-submit-text').textContent = 'Update Password';
+                        document.getElementById('google-only-notice').classList.add('hidden');
+                        document.getElementById('current-password').setAttribute('required', 'required');
+                        document.getElementById('current-password-container').classList.remove('hidden');
+                        document.getElementById('current-password-help').textContent = 'Required if you already have a password';
+                    }
+                    
+                    showSuccess(data.message || 'Password updated successfully!');
+                } else {
+                    showError(data.error || 'Failed to update password');
+                }
+            } catch (error) {
+                console.error('Password update error:', error);
+                showError('Network error. Please try again.');
+            }
+        }
+    </script>
+</body>
+
+</html>
+
+
+

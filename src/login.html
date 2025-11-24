@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AgenticMart</title>
+    <meta name="description" content="Login to your AgenticMart account">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        base: '#0f0f0f',
+                        neon: '#ff3400',
+                        neonHover: '#cc2a00',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f0f0f;
+            color: #ffffff;
+            background-image:
+                radial-gradient(circle at 20% 50%, rgba(255, 52, 0, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(255, 52, 0, 0.08) 0%, transparent 50%);
+        }
+
+        .glass-card {
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.05) 0%, rgba(255, 255, 255, 0.02) 100%);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .input-field {
+            background: rgba(10, 10, 10, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .input-field:focus {
+            border-color: #ff3400;
+            box-shadow: 0 0 0 3px rgba(255, 52, 0, 0.1);
+            outline: none;
+        }
+
+        .tab-button {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        .tab-button.active::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: #ff3400;
+        }
+    </style>
+</head>
+
+<body class="antialiased font-sans min-h-screen flex items-center justify-center px-6 py-12">
+
+    <!-- Navigation -->
+    <nav class="border-b border-white/10 bg-black/50 backdrop-blur-lg fixed top-0 left-0 right-0 z-50">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="/" class="font-display font-bold text-2xl tracking-tighter">
+                Agentic<span class="text-neon">Mart</span>
+            </a>
+            <div class="flex items-center gap-6">
+                <a href="/marketplace.html" class="text-gray-400 hover:text-white transition-colors">
+                    <i class="fa-solid fa-store mr-1"></i> Browse
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Login/Register Container -->
+    <div class="w-full max-w-md mt-16">
+
+        <!-- Logo/Header -->
+        <div class="text-center mb-8">
+            <h1 class="font-display text-4xl font-bold mb-2">
+                Welcome to <span class="text-neon">AgenticMart</span>
+            </h1>
+            <p class="text-gray-400">Sign in to start buying or selling AI agents</p>
+        </div>
+
+        <!-- Tabs -->
+        <div class="flex gap-2 mb-6">
+            <button id="login-tab" class="tab-button active flex-1 py-3 font-bold text-white"
+                onclick="switchTab('login')">
+                Login
+            </button>
+            <button id="register-tab" class="tab-button flex-1 py-3 font-bold text-gray-500"
+                onclick="switchTab('register')">
+                Register
+            </button>
+        </div>
+
+        <!-- Login Form -->
+        <div id="login-form" class="glass-card p-8 rounded-2xl">
+            <form onsubmit="handleLogin(event)" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">
+                        <i class="fa-solid fa-envelope mr-2 text-neon"></i>Email
+                    </label>
+                    <input type="email" id="login-email" required placeholder="you@example.com"
+                        class="input-field w-full px-4 py-3 rounded-lg text-white">
+                </div>
+
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">
+                        <i class="fa-solid fa-lock mr-2 text-neon"></i>Password
+                    </label>
+                    <input type="password" id="login-password" required placeholder="••••••••"
+                        class="input-field w-full px-4 py-3 rounded-lg text-white">
+                </div>
+
+                <div class="flex items-center justify-between text-sm">
+                    <label class="flex items-center gap-2 text-gray-400 cursor-pointer">
+                        <input type="checkbox" class="w-4 h-4 rounded border-gray-600 text-neon focus:ring-neon">
+                        <span>Remember me</span>
+                    </label>
+                    <a href="#" class="text-neon hover:text-neonHover">Forgot password?</a>
+                </div>
+
+                <button type="submit"
+                    class="w-full bg-neon hover:bg-neonHover text-white font-bold py-4 rounded-lg transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                    <i class="fa-solid fa-sign-in-alt mr-2"></i>
+                    Sign In
+                </button>
+            </form>
+
+            <!-- Social Login -->
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-white/10"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-transparent text-gray-500">Or continue with</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-center">
+                    <script src="https://accounts.google.com/gsi/client" async defer></script>
+                    <div id="google-signin-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Register Form -->
+        <div id="register-form" class="glass-card p-8 rounded-2xl hidden">
+            <form onsubmit="handleRegister(event)" class="space-y-5">
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">
+                        <i class="fa-solid fa-user mr-2 text-neon"></i>Username
+                    </label>
+                    <input type="text" id="register-username" required placeholder="agent_smith"
+                        class="input-field w-full px-4 py-3 rounded-lg text-white">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">
+                        <i class="fa-solid fa-envelope mr-2 text-neon"></i>Email
+                    </label>
+                    <input type="email" id="register-email" required placeholder="you@example.com"
+                        class="input-field w-full px-4 py-3 rounded-lg text-white">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">
+                        <i class="fa-solid fa-lock mr-2 text-neon"></i>Password
+                    </label>
+                    <input type="password" id="register-password" required placeholder="••••••••"
+                        class="input-field w-full px-4 py-3 rounded-lg text-white">
+                </div>
+                <div>
+                    <label class="block text-sm font-semibold mb-2 text-gray-300">
+                        <i class="fa-brands fa-twitter mr-2 text-neon"></i>Twitter Handle (Optional)
+                    </label>
+                    <input type="text" id="register-twitter" placeholder="@yourhandle"
+                        class="input-field w-full px-4 py-3 rounded-lg text-white">
+                </div>
+                <div class="flex items-center gap-2 text-gray-400 cursor-pointer">
+                    <input type="checkbox" id="register-terms-check"
+                        class="w-4 h-4 rounded border-gray-600 text-neon focus:ring-neon" required>
+                    <span>I agree to the <a href="#" class="text-neon hover:text-neonHover">Terms of Service</a> and
+                        <a href="#" class="text-neon hover:text-neonHover">Privacy Policy</a></span>
+                </div>
+                <button type="submit"
+                    class="w-full bg-neon hover:bg-neonHover text-white font-bold py-4 rounded-lg transition-all transform hover:-translate-y-1 shadow-lg hover:shadow-xl">
+                    <i class="fa-solid fa-user-plus mr-2"></i>
+                    Register
+                </button>
+            </form>
+
+            <!-- Social Register -->
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-white/10"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-4 bg-transparent text-gray-500">Or register with</span>
+                    </div>
+                </div>
+
+                <div class="mt-4 flex justify-center">
+                    <div id="google-signup-container"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Displays -->
+        <div id="success-message"
+            class="hidden mt-6 p-4 bg-green-900/50 text-green-300 rounded-lg border border-green-700/50">
+            <p id="success-text"></p>
+        </div>
+        <div id="error-message" class="hidden mt-6 p-4 bg-red-900/50 text-red-300 rounded-lg border border-red-700/50">
+            <p id="error-text"></p>
+        </div>
+
+    </div>
+
+    <script>
+        // Suppress Tailwind CDN warnings and Google Sign-In errors
+        const originalError = console.error;
+        const originalWarn = console.warn;
+        
+        console.error = function(...args) {
+            const message = args[0]?.toString() || '';
+            if (message.includes('GSI_LOGGER') || 
+                message.includes('The given origin is not allowed')) {
+                // Suppress Google Sign-In errors (configuration issue, not critical)
+                return;
+            }
+            originalError.apply(console, args);
+        };
+        
+        console.warn = function(...args) {
+            const message = args[0]?.toString() || '';
+            if (message.includes('cdn.tailwindcss.com') || 
+                message.includes('should not be used in production')) {
+                // Suppress Tailwind CDN warnings (we know, it's for development)
+                return;
+            }
+            originalWarn.apply(console, args);
+        };
+
+        // API URL (replace with your actual backend URL)
+        const API_URL = 'http://localhost:3000/api';
+
+        // Tab switching logic
+        function switchTab(tab) {
+            const loginTab = document.getElementById('login-tab');
+            const registerTab = document.getElementById('register-tab');
+            const loginForm = document.getElementById('login-form');
+            const registerForm = document.getElementById('register-form');
+
+            if (tab === 'login') {
+                loginTab.classList.add('active', 'text-white');
+                loginTab.classList.remove('text-gray-500');
+                registerTab.classList.remove('active', 'text-white');
+                registerTab.classList.add('text-gray-500');
+                loginForm.classList.remove('hidden');
+                registerForm.classList.add('hidden');
+            } else {
+                registerTab.classList.add('active', 'text-white');
+                registerTab.classList.remove('text-gray-500');
+                loginTab.classList.remove('active', 'text-white');
+                loginTab.classList.add('text-gray-500');
+                registerForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+
+            hideMessages();
+        }
+
+        // Hide messages
+        function hideMessages() {
+            document.getElementById('success-message').classList.add('hidden');
+            document.getElementById('error-message').classList.add('hidden');
+        }
+
+        // Show error
+        function showError(message) {
+            hideMessages();
+            document.getElementById('error-text').textContent = message;
+            document.getElementById('error-message').classList.remove('hidden');
+        }
+
+        // Show success
+        function showSuccess(message) {
+            hideMessages();
+            document.getElementById('success-text').textContent = message;
+            document.getElementById('success-message').classList.remove('hidden');
+            document.getElementById('login-form').classList.add('hidden');
+            document.getElementById('register-form').classList.add('hidden');
+        }
+
+        // Handle Google Login
+        async function handleCredentialResponse(response) {
+            hideMessages();
+
+            // Check terms if in register mode
+            const registerTab = document.getElementById('register-tab');
+            if (registerTab.classList.contains('active')) {
+                const termsCheck = document.getElementById('register-terms-check');
+                if (!termsCheck || !termsCheck.checked) {
+                    showError('Please accept the Terms of Service and Privacy Policy to continue.');
+                    return;
+                }
+            }
+
+            try {
+                const res = await fetch(`${API_URL}/auth/google`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ token: response.credential })
+                });
+                const data = await res.json();
+
+                if (data.success) {
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+                    showSuccess(`Welcome ${data.user.username}! Redirecting...`);
+                    setTimeout(() => window.location.href = '/marketplace.html', 1500);
+                } else {
+                    showError(data.error || 'Google login failed');
+                }
+            } catch (error) {
+                console.error('Google login error:', error);
+                showError('Network error during Google login');
+            }
+        }
+
+        // Handle Login
+        async function handleLogin(event) {
+            event.preventDefault();
+            hideMessages();
+
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            try {
+                const response = await fetch(`${API_URL}/auth/login`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({ email, password })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Store token and user info
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+
+                    showSuccess(`Welcome back, ${data.user.username}! Redirecting...`);
+
+                    setTimeout(() => {
+                        window.location.href = '/marketplace.html';
+                    }, 1500);
+                } else {
+                    showError(data.error || 'Login failed');
+                }
+            } catch (error) {
+                console.error('Login error:', error);
+                showError('Network error. Make sure the backend is running.');
+            }
+        }
+
+        // Handle Register
+        async function handleRegister(event) {
+            event.preventDefault();
+            hideMessages();
+
+            const username = document.getElementById('register-username').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const twitter_handle = document.getElementById('register-twitter').value;
+
+            try {
+                const response = await fetch(`${API_URL}/auth/register`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        username,
+                        email,
+                        password,
+                        twitter_handle: twitter_handle || null
+                    })
+                });
+
+                const data = await response.json();
+
+                if (data.success) {
+                    // Store token and user info
+                    localStorage.setItem('token', data.token);
+                    localStorage.setItem('user', JSON.stringify(data.user));
+
+                    showSuccess(`Account created! Welcome, ${data.user.username}! Redirecting...`);
+
+                    setTimeout(() => {
+                        window.location.href = '/marketplace.html';
+                    }, 1500);
+                } else {
+                    showError(data.error || 'Registration failed');
+                }
+            } catch (error) {
+                console.error('Registration error:', error);
+                showError('Network error. Make sure the backend is running.');
+            }
+        }
+
+        // Load Google OAuth configuration
+        async function loadGoogleConfig() {
+            try {
+                const response = await fetch(`${API_URL}/auth/config`);
+                if (!response.ok) {
+                    throw new Error(`Config endpoint returned ${response.status}`);
+                }
+                const config = await response.json();
+                
+                if (!config.googleClientId || config.googleClientId === 'your-google-oauth-client-id.apps.googleusercontent.com') {
+                    console.error('Google Client ID not configured or using placeholder value');
+                    const signinContainer = document.getElementById('google-signin-container');
+                    const signupContainer = document.getElementById('google-signup-container');
+                    if (signinContainer) {
+                        signinContainer.innerHTML = '<p class="text-red-400 text-sm">Google Sign-In not configured. Please set GOOGLE_CLIENT_ID in your .env file.</p>';
+                    }
+                    if (signupContainer) {
+                        signupContainer.innerHTML = '<p class="text-red-400 text-sm">Google Sign-In not configured. Please set GOOGLE_CLIENT_ID in your .env file.</p>';
+                    }
+                    return;
+                }
+                
+                if (config.googleClientId) {
+                    // Initialize Google Sign-In using JavaScript API
+                    if (window.google && window.google.accounts && window.google.accounts.id) {
+                        // Initialize the Google Sign-In client
+                        window.google.accounts.id.initialize({
+                            client_id: config.googleClientId,
+                            callback: handleCredentialResponse
+                        });
+                        
+                        // Render sign-in button (clear container first)
+                        const signinContainer = document.getElementById('google-signin-container');
+                        if (signinContainer) {
+                            signinContainer.innerHTML = ''; // Clear any existing content
+                            window.google.accounts.id.renderButton(signinContainer, {
+                                type: 'standard',
+                                size: 'large',
+                                theme: 'filled_black',
+                                text: 'sign_in_with',
+                                shape: 'rectangular',
+                                logo_alignment: 'left'
+                            });
+                        }
+                        
+                        // Render sign-up button (clear container first)
+                        const signupContainer = document.getElementById('google-signup-container');
+                        if (signupContainer) {
+                            signupContainer.innerHTML = ''; // Clear any existing content
+                            window.google.accounts.id.renderButton(signupContainer, {
+                                type: 'standard',
+                                size: 'large',
+                                theme: 'filled_black',
+                                text: 'signup_with',
+                                shape: 'rectangular',
+                                logo_alignment: 'left'
+                            });
+                        }
+                    } else {
+                        console.error('Google Sign-In API not available');
+                    }
+                } else {
+                    console.error('Google Client ID not configured');
+                    const signinContainer = document.getElementById('google-signin-container');
+                    const signupContainer = document.getElementById('google-signup-container');
+                    if (signinContainer) {
+                        signinContainer.innerHTML = '<p class="text-red-400 text-sm">Google Sign-In not configured</p>';
+                    }
+                    if (signupContainer) {
+                        signupContainer.innerHTML = '<p class="text-red-400 text-sm">Google Sign-In not configured</p>';
+                    }
+                }
+            } catch (error) {
+                console.error('Failed to load Google config:', error);
+                const signinContainer = document.getElementById('google-signin-container');
+                const signupContainer = document.getElementById('google-signup-container');
+                if (signinContainer) {
+                    signinContainer.innerHTML = '<p class="text-red-400 text-sm">Failed to load Google Sign-In</p>';
+                }
+                if (signupContainer) {
+                    signupContainer.innerHTML = '<p class="text-red-400 text-sm">Failed to load Google Sign-In</p>';
+                }
+            }
+        }
+
+        // Check if already logged in and load Google config
+        window.addEventListener('DOMContentLoaded', () => {
+            const token = localStorage.getItem('token');
+            if (token) {
+                const user = JSON.parse(localStorage.getItem('user') || '{}');
+                if (confirm(`You're already logged in as ${user.username}. Go to marketplace?`)) {
+                    window.location.href = '/marketplace.html';
+                    return;
+                }
+            }
+            
+            // Load Google OAuth configuration after page loads
+            // Wait for Google's script to load first
+            function initGoogleSignIn() {
+                if (window.google && window.google.accounts && window.google.accounts.id) {
+                    loadGoogleConfig();
+                } else {
+                    // Poll for Google script to load (max 5 seconds)
+                    let attempts = 0;
+                    const maxAttempts = 50;
+                    const checkInterval = setInterval(() => {
+                        attempts++;
+                        if (window.google && window.google.accounts && window.google.accounts.id) {
+                            clearInterval(checkInterval);
+                            loadGoogleConfig();
+                        } else if (attempts >= maxAttempts) {
+                            clearInterval(checkInterval);
+                            console.error('Google Sign-In script failed to load');
+                            const signinContainer = document.getElementById('google-signin-container');
+                            const signupContainer = document.getElementById('google-signup-container');
+                            if (signinContainer) {
+                                signinContainer.innerHTML = '<p class="text-red-400 text-sm">Failed to load Google Sign-In script</p>';
+                            }
+                            if (signupContainer) {
+                                signupContainer.innerHTML = '<p class="text-red-400 text-sm">Failed to load Google Sign-In script</p>';
+                            }
+                        }
+                    }, 100);
+                }
+            }
+            
+            initGoogleSignIn();
+        });
+    </script>
+</body>
+
+</html>

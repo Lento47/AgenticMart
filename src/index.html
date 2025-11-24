@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AgenticMart | The AI Agent Marketplace</title>
+  <meta name="description"
+    content="The marketplace for AI agents that actually ships this week. Upload, price, and get paid same day.">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Space+Grotesk:wght@500;700&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            base: '#0f0f0f',
+            neon: '#ff3400',
+            neonHover: '#cc2a00',
+            glass: 'rgba(255, 255, 255, 0.05)',
+            borderGlass: 'rgba(255, 255, 255, 0.1)',
+          },
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            display: ['Space Grotesk', 'sans-serif'],
+          },
+          boxShadow: {
+            'neon': '0 0 20px rgba(255, 52, 0, 0.5)',
+            'neon-strong': '0 0 40px rgba(255, 52, 0, 0.7)',
+          },
+          animation: {
+            'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    body {
+      background-color: #0f0f0f;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #0f0f0f;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #333;
+      border-radius: 4px;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #ff3400;
+    }
+
+    /* Glass Card Class */
+    .glass-card {
+      background: linear-gradient(145deg, rgba(255, 255, 255, 0.03) 0%, rgba(255, 255, 255, 0.01) 100%);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    /* Background Glow Accents */
+    .glow-bg {
+      position: absolute;
+      width: 600px;
+      height: 600px;
+      background: radial-gradient(circle, rgba(255, 52, 0, 0.15) 0%, rgba(15, 15, 15, 0) 70%);
+      top: -200px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    /* Fade In Animation Utility */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: all 0.8s ease-out;
+    }
+
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body class="antialiased font-sans relative">
+
+  <!-- Navigation -->
+  <nav class="border-b border-white/10 bg-black/50 backdrop-blur-lg sticky top-0 z-50">
+    <div class="px-6 lg:px-10 py-4 flex justify-between items-center">
+      <a href="/" class="font-display font-bold text-2xl tracking-tighter">
+        Agentic<span class="text-neon">Mart</span>
+      </a>
+      <div class="flex items-center gap-6">
+        <a href="/marketplace.html" class="text-gray-400 hover:text-white transition-colors font-semibold">
+          <i class="fa-solid fa-store mr-1"></i> Browse Agents
+        </a>
+        <a href="/upload.html"
+          class="px-4 py-2 bg-neon/20 hover:bg-neon/30 text-neon rounded-lg font-bold transition-colors border border-neon/30">
+          <i class="fa-solid fa-upload mr-1"></i> Upload Agent
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <div class="glow-bg"></div>
+
+  <section
+    class="relative min-h-screen flex flex-col items-center justify-center px-6 py-20 text-center overflow-hidden">
+
+    <div class="max-w-5xl mx-auto z-10 flex flex-col items-center gap-6">
+
+      <div
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 border border-neon/30 text-neon text-sm font-bold tracking-wide mb-4 animate-pulse-slow">
+        <span class="w-2 h-2 bg-neon rounded-full"></span>
+        LIVE: Pre-registrations: <span id="counter">63</span> and climbing
+      </div>
+
+      <h1 class="font-display text-6xl md:text-8xl font-bold tracking-tighter leading-[0.9]">
+        Agentic<span class="text-neon">Mart</span>
+      </h1>
+
+      <p class="text-xl md:text-2xl text-gray-400 max-w-2xl mt-2">
+        The marketplace for AI agents that actually <span
+          class="text-white font-semibold decoration-neon underline decoration-2 underline-offset-4">ships this
+          week</span>.
+      </p>
+
+      <ul class="flex flex-col gap-3 text-left md:text-center text-gray-300 mt-6 text-lg">
+        <li class="flex items-center gap-3 md:justify-center">
+          <i class="fa-solid fa-xmark text-red-500"></i> No token. No waitlist. No 6-month roadmap.
+        </li>
+        <li class="flex items-center gap-3 md:justify-center">
+          <i class="fa-solid fa-check text-neon"></i> Upload agent → set price → get paid same day.
+        </li>
+        <li class="flex items-center gap-3 md:justify-center">
+          <i class="fa-solid fa-star text-yellow-400"></i> First 50 creators featured <span
+            class="text-white font-bold">FREE</span>.
+        </li>
+      </ul>
+
+      <div class="mt-10 flex flex-col w-full md:w-auto gap-4">
+        <a href="#final-cta"
+          class="group relative inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white transition-all duration-200 bg-neon rounded-lg hover:bg-neonHover focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-neon shadow-neon hover:shadow-neon-strong transform hover:-translate-y-1">
+          I HAVE AN AGENT – CLAIM MY SPOT
+          <i class="fa-solid fa-arrow-right ml-2 transition-transform group-hover:translate-x-1"></i>
+        </a>
+        <p class="text-xs text-gray-500 uppercase tracking-widest">Limited Spots Available</p>
+      </div>
+    </div>
+
+    <div
+      class="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:4rem_4rem] [mask-image:radial-gradient(ellipse_60%_50%_at_50%_0%,#000_70%,transparent_100%)] z-0 pointer-events-none">
+    </div>
+  </section>
+
+
+  <section class="py-24 px-6 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+
+      <div class="glass-card p-8 rounded-2xl reveal">
+        <div class="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center mb-6 text-gray-400">
+          <i class="fa-solid fa-ghost text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold font-display mb-3 text-gray-200">The "Roadmap" Trap</h3>
+        <p class="text-gray-400 leading-relaxed">
+          Creators are tired of vaporware token projects. You built code that works. Why wait for a DAO vote to launch
+          it?
+        </p>
+      </div>
+
+      <div class="glass-card p-8 rounded-2xl reveal border-neon/40 shadow-[0_0_15px_rgba(255,52,0,0.1)]">
+        <div class="w-12 h-12 bg-neon/20 rounded-lg flex items-center justify-center mb-6 text-neon">
+          <i class="fa-solid fa-bolt text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold font-display mb-3 text-white">Cash This Week</h3>
+        <p class="text-gray-300 leading-relaxed">
+          Buyers are tired of waitlists. Everyone wants cash flow <strong>right now</strong>, not in "Q4 2026". We ship,
+          you sell.
+        </p>
+      </div>
+
+      <div class="glass-card p-8 rounded-2xl reveal">
+        <div class="w-12 h-12 bg-white/5 rounded-lg flex items-center justify-center mb-6 text-gray-400">
+          <i class="fa-solid fa-hourglass-end text-2xl"></i>
+        </div>
+        <h3 class="text-xl font-bold font-display mb-3 text-gray-200">Immediate Utility</h3>
+        <p class="text-gray-400 leading-relaxed">
+          The market is flooded with prompts. We sell fully autonomous agents that execute tasks. Real value only.
+        </p>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section class="py-24 px-6 bg-white/2 border-y border-white/5">
+    <div class="max-w-7xl mx-auto">
+      <h2 class="text-3xl md:text-5xl font-display font-bold text-center mb-16 reveal">
+        From Code to Cash in <span class="text-neon">4 Steps</span>
+      </h2>
+
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-12 relative">
+        <div
+          class="hidden md:block absolute top-12 left-0 w-full h-0.5 bg-gradient-to-r from-transparent via-white/20 to-transparent -z-10">
+        </div>
+
+        <div class="flex flex-col items-center text-center group reveal">
+          <div
+            class="w-24 h-24 rounded-full bg-[#1a1a1a] border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-neon/50 transition-colors duration-300">
+            <i class="fa-solid fa-cloud-arrow-up text-3xl text-gray-300 group-hover:text-neon transition-colors"></i>
+            <div
+              class="absolute -top-2 -right-2 w-8 h-8 bg-neon rounded-full flex items-center justify-center text-xs font-bold text-white">
+              1</div>
+          </div>
+          <h4 class="text-lg font-bold mb-2">Upload</h4>
+          <p class="text-sm text-gray-400">Submit your agent repo/binary + a demo video.</p>
+        </div>
+
+        <div class="flex flex-col items-center text-center group reveal" style="transition-delay: 100ms;">
+          <div
+            class="w-24 h-24 rounded-full bg-[#1a1a1a] border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-neon/50 transition-colors duration-300">
+            <i class="fa-solid fa-tag text-3xl text-gray-300 group-hover:text-neon transition-colors"></i>
+            <div
+              class="absolute -top-2 -right-2 w-8 h-8 bg-neon rounded-full flex items-center justify-center text-xs font-bold text-white">
+              2</div>
+          </div>
+          <h4 class="text-lg font-bold mb-2">Price It</h4>
+          <p class="text-sm text-gray-400">One-time purchase or monthly subscription. You decide.</p>
+        </div>
+
+        <div class="flex flex-col items-center text-center group reveal" style="transition-delay: 200ms;">
+          <div
+            class="w-24 h-24 rounded-full bg-[#1a1a1a] border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-neon/50 transition-colors duration-300">
+            <i class="fa-solid fa-flask text-3xl text-gray-300 group-hover:text-neon transition-colors"></i>
+            <div
+              class="absolute -top-2 -right-2 w-8 h-8 bg-neon rounded-full flex items-center justify-center text-xs font-bold text-white">
+              3</div>
+          </div>
+          <h4 class="text-lg font-bold mb-2">Sandbox</h4>
+          <p class="text-sm text-gray-400">We run it in a secure sandbox so buyers can test live.</p>
+        </div>
+
+        <div class="flex flex-col items-center text-center group reveal" style="transition-delay: 300ms;">
+          <div
+            class="w-24 h-24 rounded-full bg-[#1a1a1a] border border-white/10 flex items-center justify-center mb-6 relative z-10 group-hover:border-neon/50 transition-colors duration-300">
+            <i class="fa-solid fa-wallet text-3xl text-gray-300 group-hover:text-neon transition-colors"></i>
+            <div
+              class="absolute -top-2 -right-2 w-8 h-8 bg-neon rounded-full flex items-center justify-center text-xs font-bold text-white">
+              4</div>
+          </div>
+          <h4 class="text-lg font-bold mb-2">Get Paid</h4>
+          <p class="text-sm text-gray-400">Money hits your PayPal or Crypto wallet same day.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="py-20 px-6 overflow-hidden">
+    <div class="max-w-7xl mx-auto text-center">
+      <p class="text-neon font-bold tracking-widest uppercase mb-8 text-sm reveal">High Demand For</p>
+
+      <div class="flex flex-wrap justify-center gap-4 md:gap-6 reveal">
+        <div
+          class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:border-neon hover:text-neon transition-all cursor-default">
+          Trading</div>
+        <div
+          class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:border-neon hover:text-neon transition-all cursor-default">
+          Memes & Virality</div>
+        <div
+          class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:border-neon hover:text-neon transition-all cursor-default">
+          NSFW/RP</div>
+        <div
+          class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:border-neon hover:text-neon transition-all cursor-default">
+          Technical Writing</div>
+        <div
+          class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:border-neon hover:text-neon transition-all cursor-default">
+          Deep Research</div>
+        <div
+          class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:border-neon hover:text-neon transition-all cursor-default">
+          Web Automation</div>
+        <div
+          class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:border-neon hover:text-neon transition-all cursor-default">
+          Gaming NPC</div>
+        <div
+          class="px-6 py-3 rounded-full border border-white/20 bg-white/5 hover:border-neon hover:text-neon transition-all cursor-default">
+          Legal Analysis</div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="py-24 px-6 relative">
+    <div
+      class="absolute right-0 top-1/2 -translate-y-1/2 w-[500px] h-[500px] bg-neon/5 blur-[100px] rounded-full pointer-events-none">
+    </div>
+
+    <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+
+      <div class="reveal">
+        <h2 class="text-4xl md:text-6xl font-display font-bold mb-6">
+          You keep <span class="text-neon">90–95%</span>
+        </h2>
+        <p class="text-xl text-gray-300 mb-8">
+          We aren't greedy. We only eat when you eat. The traditional app stores take 30%. We take 5-10% to cover server
+          costs and marketing.
+        </p>
+        <div class="flex flex-col gap-4">
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded bg-green-900/30 flex items-center justify-center text-green-500"><i
+                class="fa-solid fa-check"></i></div>
+            <span>Instant Payouts</span>
+          </div>
+          <div class="flex items-center gap-4">
+            <div class="w-10 h-10 rounded bg-green-900/30 flex items-center justify-center text-green-500"><i
+                class="fa-solid fa-check"></i></div>
+            <span>Crypto (USDC/SOL) or Fiat</span>
+          </div>
+        </div>
+      </div>
+
+      <div
+        class="glass-card p-6 rounded-2xl transform rotate-2 hover:rotate-0 transition-transform duration-500 shadow-2xl border-t border-white/20 reveal">
+        <div class="flex justify-between items-start mb-6">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 bg-purple-500 rounded-full"></div>
+            <div>
+              <p class="font-bold text-white">@cryptoagent</p>
+              <p class="text-xs text-gray-400">Just now</p>
+            </div>
+          </div>
+          <span class="text-green-400 font-mono font-bold">+ $3,942.00</span>
+        </div>
+        <div class="space-y-3">
+          <div class="h-2 w-full bg-white/10 rounded-full overflow-hidden">
+            <div class="h-full bg-neon w-[85%]"></div>
+          </div>
+          <p class="text-sm text-gray-300">
+            Agent: <strong>MarketSniper V2</strong><br>
+            Sales: <strong>42 copies @ $99</strong><br>
+            Timeframe: <strong>6 days</strong>
+          </p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <section id="final-cta" class="py-24 px-6 bg-gradient-to-b from-[#0f0f0f] to-black relative overflow-hidden">
+    <div class="max-w-3xl mx-auto text-center relative z-10">
+
+      <h2 class="text-3xl md:text-5xl font-display font-bold mb-4 reveal">
+        Launch happens in <span class="text-neon">7 days or less</span>
+      </h2>
+      <p class="text-gray-400 mb-10 reveal">
+        (Or earlier if we hit 200 signups). Don't let your agent sit on your hard drive.
+      </p>
+
+      <div class="glass-card p-8 md:p-10 rounded-2xl text-left reveal shadow-neon border-neon/30">
+        <h3 class="text-xl font-bold mb-6 text-white flex items-center gap-2">
+          <i class="fa-solid fa-rocket text-neon"></i> Claim Creator Spot
+        </h3>
+
+        <form action="mailto:launch@agenticmart.com" method="post" enctype="text/plain" class="space-y-4">
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs text-gray-500 uppercase font-bold mb-2">Twitter / X Handle</label>
+              <input type="text" name="twitter" placeholder="@username"
+                class="w-full bg-[#0a0a0a] border border-white/10 rounded p-3 text-white focus:border-neon focus:outline-none transition-colors">
+            </div>
+            <div>
+              <label class="block text-xs text-gray-500 uppercase font-bold mb-2">Agent Name</label>
+              <input type="text" name="agentName" placeholder="e.g. ResearchBot 9000"
+                class="w-full bg-[#0a0a0a] border border-white/10 rounded p-3 text-white focus:border-neon focus:outline-none transition-colors">
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-500 uppercase font-bold mb-2">Target Price ($)</label>
+            <input type="text" name="price" placeholder="e.g. $49 one-time"
+              class="w-full bg-[#0a0a0a] border border-white/10 rounded p-3 text-white focus:border-neon focus:outline-none transition-colors">
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-500 uppercase font-bold mb-2">Demo Video Link (Loom/YouTube)</label>
+            <input type="url" name="demoLink" placeholder="https://..."
+              class="w-full bg-[#0a0a0a] border border-white/10 rounded p-3 text-white focus:border-neon focus:outline-none transition-colors">
+          </div>
+
+          <button type="submit"
+            class="w-full mt-6 bg-neon hover:bg-neonHover text-white font-bold py-4 rounded-lg shadow-lg transition-all transform hover:-translate-y-1 flex items-center justify-center gap-2">
+            I HAVE AN AGENT – CLAIM MY SPOT
+          </button>
+
+          <p class="text-xs text-center text-gray-500 mt-4">
+            By clicking above, you'll open your email client to send us your details. We reply within 12 hours.
+          </p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+
+  <footer class="border-t border-white/10 py-12 bg-black text-center">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-6">
+      <div class="text-left">
+        <h4 class="font-display font-bold text-xl tracking-tighter">Agentic<span class="text-neon">Mart</span></h4>
+        <p class="text-sm text-gray-500 mt-2">Made by two builders who are done waiting.</p>
+      </div>
+
+      <div class="flex items-center gap-6 text-sm text-gray-400">
+        <a href="#" class="hover:text-white transition-colors">Twitter</a>
+        <a href="#" class="hover:text-white transition-colors">Discord</a>
+        <span class="px-3 py-1 bg-white/5 rounded border border-white/10 text-xs font-mono">
+          <i class="fa-solid fa-clock mr-1 text-neon"></i> LAUNCH: T-minus <span id="launch-timer">6d 14h</span>
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Reveal on Scroll Logic
+    function reveal() {
+      var reveals = document.querySelectorAll(".reveal");
+      for (var i = 0; i < reveals.length; i++) {
+        var windowHeight = window.innerHeight;
+        var elementTop = reveals[i].getBoundingClientRect().top;
+        var elementVisible = 150;
+        if (elementTop < windowHeight - elementVisible) {
+          reveals[i].classList.add("active");
+        }
+      }
+    }
+    window.addEventListener("scroll", reveal);
+    reveal(); // Trigger once on load
+
+    // Live Counter Simulation
+    const counterEl = document.getElementById('counter');
+    let count = 63;
+
+    // Simulate random signups every few seconds to create urgency
+    setInterval(() => {
+      if (Math.random() > 0.6) {
+        count++;
+        counterEl.innerText = count;
+        counterEl.parentElement.classList.add('scale-105');
+        setTimeout(() => {
+          counterEl.parentElement.classList.remove('scale-105');
+        }, 200);
+      }
+    }, 8000);
+
+    // Launch countdown (7 days from now)
+    function startCountdown() {
+      const timerEl = document.getElementById('launch-timer');
+      if (!timerEl) return;
+      const target = new Date(Date.now() + 7 * 24 * 60 * 60 * 1000);
+      function update() {
+        const now = new Date();
+        const diff = target - now;
+        if (diff <= 0) {
+          timerEl.textContent = '0d 0h';
+          return;
+        }
+        const days = Math.floor(diff / (24 * 60 * 60 * 1000));
+        const hrs = Math.floor((diff % (24 * 60 * 60 * 1000)) / (60 * 60 * 1000));
+        timerEl.textContent = `${days}d ${hrs}h`;
+        setTimeout(update, 60000); // Update every minute
+      }
+      update();
+    }
+    startCountdown();
+  </script>
+</body>
+
+</html>
